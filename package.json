@@ -1,7 +1,7 @@
 {
-  "name": "obsidian-simple-charts",
-  "version": "0.1.0",
-  "description": "A tiny Obsidian plugin for line and scatter charts.",
+  "name": "obsidian-nanoplot",
+  "version": "0.1.1",
+  "description": "nanoPlot: a tiny Obsidian plugin for line and scatter charts.",
   "main": "main.js",
   "type": "module",
   "scripts": {

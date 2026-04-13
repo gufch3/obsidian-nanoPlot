@@ -1,4 +1,4 @@
-# Simple Charts for Obsidian
+# nanoPlot for Obsidian
 
 一个尽量简单的 Obsidian 图表插件。
 
@@ -16,12 +16,12 @@
 
 ## 用法
 
-代码块名称是 `simplechart`。
+推荐代码块名称是 `nanoplot`，同时兼容旧的 `simplechart`。
 
 ### 1. 用 Markdown 表格画折线图
 
 ````markdown
-```simplechart
+```nanoplot
 type: line
 title: 月度销量
 x: month
@@ -39,7 +39,7 @@ smooth: true
 ### 2. 用 Markdown 表格画多条折线
 
 ````markdown
-```simplechart
+```nanoplot
 type: line
 title: 双系列折线
 x: month
@@ -56,7 +56,7 @@ x: month
 ### 3. 用 Markdown 表格画散点图
 
 ````markdown
-```simplechart
+```nanoplot
 type: scatter
 title: 实验点
 x: length
@@ -75,7 +75,7 @@ height: 360
 ### 4. 用 YAML `points` 画散点图
 
 ````markdown
-```simplechart
+```nanoplot
 type: scatter
 title: Sample Points
 points:
@@ -89,7 +89,7 @@ points:
 ### 5. 用 YAML 数组画折线图
 
 ````markdown
-```simplechart
+```nanoplot
 type: line
 title: Weekly Trend
 xLabel: day
@@ -149,5 +149,5 @@ npm run build
 插件目录示例：
 
 ```text
-.obsidian/plugins/obsidian-simple-charts/
+.obsidian/plugins/obsidian-nanoplot/
 ```

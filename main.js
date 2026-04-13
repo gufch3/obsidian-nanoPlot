@@ -80819,9 +80819,13 @@ use(installScatterJitter);
 // src/main.ts
 var SimpleChartsPlugin = class extends import_obsidian.Plugin {
   async onload() {
-    this.registerMarkdownCodeBlockProcessor("simplechart", (source, el, ctx) => {
-      ctx.addChild(new SimpleChartBlock(el, source));
-    });
+    const register2 = (blockName) => {
+      this.registerMarkdownCodeBlockProcessor(blockName, (source, el, ctx) => {
+        ctx.addChild(new SimpleChartBlock(el, source));
+      });
+    };
+    register2("nanoplot");
+    register2("simplechart");
   }
 };
 var SimpleChartBlock = class extends import_obsidian.MarkdownRenderChild {
@@ -80867,7 +80871,7 @@ function parseTableChart(lines) {
     }
     if (inTable) {
       if (trimmed.length > 0) {
-        throw new Error("Markdown table must be the last block inside simplechart.");
+        throw new Error("Markdown table must be the last block inside nanoplot.");
       }
       continue;
     }
@@ -80962,6 +80966,7 @@ function createChartSpec(input) {
 function buildChartOption(spec) {
   const titleGap = spec.title ? 56 : 20;
   const legendGap = spec.legend ? 28 : 0;
+  const bottomGap = spec.xLabel ? 56 : 36;
   const series = spec.type === "line" ? spec.series.map(
     (item) => ({
       type: "line",
@@ -80991,30 +80996,87 @@ function buildChartOption(spec) {
       }
     } : void 0,
     tooltip: {
-      trigger: spec.type === "line" ? "axis" : "item"
+      trigger: spec.type === "line" ? "axis" : "item",
+      confine: true,
+      formatter: (params) => formatTooltip(spec, params)
     },
     legend: spec.legend ? {
       top: spec.title ? 28 : 0
     } : void 0,
     grid: {
       top: titleGap + legendGap,
-      right: 20,
-      bottom: 36,
-      left: 44,
+      right: 24,
+      bottom: bottomGap,
+      left: spec.yLabel ? 56 : 48,
       containLabel: true
     },
     xAxis: {
       type: spec.xAxisType,
       name: spec.xLabel,
+      nameLocation: "middle",
+      nameGap: 32,
       scale: spec.xAxisType === "value"
     },
     yAxis: {
       type: spec.yAxisType,
       name: spec.yLabel,
+      nameLocation: "middle",
+      nameGap: 46,
       scale: true
     },
     series
   };
+}
+function formatTooltip(spec, params) {
+  if (Array.isArray(params)) {
+    if (params.length === 0) {
+      return "";
+    }
+    const axisValue = params[0].axisValueLabel || formatPointValue(readPointValue(params[0], 0));
+    const title = `${escapeHtml(spec.xLabel ?? "x")}: ${escapeHtml(axisValue)}`;
+    const rows = params.map((item) => {
+      const value = formatPointValue(readPointValue(item, 1));
+      return `${renderTooltipMarker(item.marker)}${escapeHtml(item.seriesName ?? "")}: ${escapeHtml(value)}`;
+    });
+    return [title, ...rows].join("<br/>");
+  }
+  const xValue = formatPointValue(readPointValue(params, 0));
+  const yValue = formatPointValue(readPointValue(params, 1));
+  return [
+    escapeHtml(params.seriesName ?? ""),
+    `${escapeHtml(spec.xLabel ?? "x")}: ${escapeHtml(xValue)}`,
+    `${escapeHtml(spec.yLabel ?? "y")}: ${escapeHtml(yValue)}`
+  ].join("<br/>");
+}
+function readPointValue(params, index) {
+  if (Array.isArray(params.value)) {
+    const value = params.value[index];
+    return isPointValue(value) ? value : String(value);
+  }
+  if (typeof params.value === "number" || typeof params.value === "string") {
+    return index === 0 ? params.axisValueLabel ?? params.value : params.value;
+  }
+  return null;
+}
+function formatPointValue(value) {
+  if (value == null) {
+    return "";
+  }
+  if (typeof value === "number") {
+    if (Number.isInteger(value)) {
+      return value.toLocaleString("en-US");
+    }
+    return value.toLocaleString("en-US", {
+      maximumFractionDigits: 12
+    });
+  }
+  return String(value);
+}
+function escapeHtml(value) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function renderTooltipMarker(marker) {
+  return typeof marker === "string" ? marker : "";
 }
 function parseMarkdownTable(lines) {
   const rawRows = lines.map((line) => splitTableRow(line)).filter((row) => row.length > 0);
@@ -81145,6 +81207,9 @@ function pickBoolean(value) {
 }
 function isRecord(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+function isPointValue(value) {
+  return value == null || typeof value === "number" || typeof value === "string";
 }
 function renderError(containerEl, error2) {
   containerEl.empty();

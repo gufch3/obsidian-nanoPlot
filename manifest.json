@@ -1,7 +1,7 @@
 {
-  "id": "obsidian-simple-charts",
-  "name": "Simple Charts",
-  "version": "0.1.0",
+  "id": "obsidian-nanoplot",
+  "name": "nanoPlot",
+  "version": "0.1.1",
   "minAppVersion": "0.15.0",
   "description": "Render line and scatter charts in Obsidian from Markdown tables or simple YAML.",
   "author": "Codex",
