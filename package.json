@@ -1,0 +1,28 @@
+{
+  "name": "obsidian-simple-charts",
+  "version": "0.1.0",
+  "description": "A tiny Obsidian plugin for line and scatter charts.",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs production",
+    "check": "tsc --noEmit"
+  },
+  "keywords": [
+    "obsidian",
+    "plugin",
+    "echarts",
+    "charts"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "echarts": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "esbuild": "latest",
+    "obsidian": "latest",
+    "typescript": "latest"
+  }
+}

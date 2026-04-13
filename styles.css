@@ -1,0 +1,19 @@
+.simple-chart-frame {
+  width: 100%;
+  margin: 1em 0;
+}
+
+.simple-chart-canvas {
+  width: 100%;
+  min-height: 260px;
+}
+
+.simple-chart-error {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-primary-alt);
+  color: var(--text-error);
+  font-family: var(--font-monospace);
+  white-space: pre-wrap;
+}
